@@ -1,0 +1,94 @@
+﻿<Window x:Class="WPFStanki.Pages.RazdelAdmin.TaskEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFStanki.Pages.RazdelAdmin"
+        mc:Ignorable="d"
+        Title="TaskEditWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Операция -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Операция:" Margin="5"/>
+        <ComboBox Grid.Row="0" Grid.Column="1" Name="OperationComboBox" Margin="5"
+                  DisplayMemberPath="Name" SelectedValuePath="Id"/>
+
+        <!-- Станок -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Станок:" Margin="5"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" Name="MachineComboBox" Margin="5"
+                  DisplayMemberPath="SerialNumber" SelectedValuePath="Id"/>
+
+        <!-- Оператор -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Оператор:" Margin="5"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" Name="OperatorComboBox" Margin="5"
+                  DisplayMemberPath="FullName" SelectedValuePath="Id"/>
+
+        <!-- Планируемое начало -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Планируемое начало:" Margin="5"/>
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+            <DatePicker Name="PlannedStartDatePicker" Width="120" Margin="0,5,5,5"
+                       SelectedDateFormat="Short"/>
+            <TextBox Name="PlannedStartTimeTextBox" Width="60" Margin="0,5,5,5" 
+                    Text="08:00" ToolTip="Формат: HH:mm"/>
+        </StackPanel>
+
+        <!-- Планируемое окончание -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Планируемое окончание:" Margin="5"/>
+        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+            <DatePicker Name="PlannedEndDatePicker" Width="120" Margin="0,5,5,5"
+                       SelectedDateFormat="Short"/>
+            <TextBox Name="PlannedEndTimeTextBox" Width="60" Margin="0,5,5,5" 
+                    Text="10:00" ToolTip="Формат: HH:mm"/>
+        </StackPanel>
+
+        <!-- Фактическое начало -->
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Фактическое начало:" Margin="5"/>
+        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+            <DatePicker Name="ActualStartDatePicker" Width="120" Margin="0,5,5,5"
+                       SelectedDateFormat="Short"/>
+            <TextBox Name="ActualStartTimeTextBox" Width="60" Margin="0,5,5,5"
+                    ToolTip="Формат: HH:mm (необязательно)"/>
+        </StackPanel>
+
+        <!-- Фактическое окончание -->
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Фактическое окончание:" Margin="5"/>
+        <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
+            <DatePicker Name="ActualEndDatePicker" Width="120" Margin="0,5,5,5"
+                       SelectedDateFormat="Short"/>
+            <TextBox Name="ActualEndTimeTextBox" Width="60" Margin="0,5,5,5"
+                    ToolTip="Формат: HH:mm (необязательно)"/>
+        </StackPanel>
+
+        <!-- Планируемое количество -->
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="Планируемое количество:" Margin="5"/>
+        <TextBox Grid.Row="7" Grid.Column="1" Name="PlannedQuantityTextBox" Margin="5" Text="0"/>
+
+        <!-- Фактическое количество -->
+        <TextBlock Grid.Row="8" Grid.Column="0" Text="Фактическое количество:" Margin="5"/>
+        <TextBox Grid.Row="8" Grid.Column="1" Name="ActualQuantityTextBox" Margin="5" Text="0"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="10" Grid.ColumnSpan="2" 
+                    Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="SaveButton" Content="Сохранить" Click="SaveButton_Click"/>
+            <Button Name="CancelButton" Content="Отмена" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

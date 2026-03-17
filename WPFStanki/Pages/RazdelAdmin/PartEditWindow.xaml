@@ -1,0 +1,49 @@
+﻿<Window x:Class="WPFStanki.Pages.RazdelAdmin.PartEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFStanki.Pages.RazdelAdmin"
+        mc:Ignorable="d"
+        Title="PartEditWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Наименование -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Наименование:" Margin="5"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="NameTextBox" Margin="5"/>
+
+        <!-- Спецификация -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Спецификация:" Margin="5"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="SpecificationTextBox" 
+                 Margin="5" AcceptsReturn="True" Height="60"
+                 VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+
+        <!-- Материал -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Материал:" Margin="5"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="MaterialTextBox" Margin="5"/>
+
+        <!-- Норма времени (мин) -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Норма времени (мин):" Margin="5"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Name="TimeTextBox" Margin="5"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="2" 
+                    Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="SaveButton" Content="Сохранить" Click="SaveButton_Click"/>
+            <Button Name="CancelButton" Content="Отмена" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

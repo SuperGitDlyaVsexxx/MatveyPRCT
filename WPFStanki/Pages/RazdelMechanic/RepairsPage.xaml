@@ -1,0 +1,147 @@
+﻿<Page x:Class="WPFStanki.Pages.RazdelMechanic.RepairsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPFStanki.Pages.RazdelMechanic"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="RepairsPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель инструментов -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <Button Content="Обновить" Click="Refresh_Click" Margin="5" Padding="10" Width="100"/>
+            <Button Name="ExportToWordBtn" Content="Экспорт в Word" 
+                    Click="ExportToWord_Click" Margin="5" Padding="10" Width="120"/>
+        </StackPanel>
+
+        <!-- DataGrid с ремонтами -->
+        <DataGrid Grid.Row="1" Name="RepairsGrid" 
+                  AutoGenerateColumns="False" 
+                  SelectionMode="Single"
+                  Margin="10"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserReorderColumns="False"
+                  CanUserResizeRows="False"
+                  IsReadOnly="True">
+
+            <DataGrid.Columns>
+                <!-- ID ремонта -->
+                <DataGridTextColumn Header="ID" 
+                                    Binding="{Binding Id}" 
+                                    Width="40"/>
+
+                <!-- Дефект -->
+                <DataGridTextColumn Header="Дефект" 
+                                    Binding="{Binding Defects.DefectType}" 
+                                    Width="150">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="ToolTip" 
+                                    Value="{Binding Defects.Machine.SerialNumber}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Тип ремонта -->
+                <DataGridTextColumn Header="Тип ремонта" 
+                                    Binding="{Binding RepairType.Name}" 
+                                    Width="120"/>
+
+                <!-- Статус -->
+                <DataGridTextColumn Header="Статус" 
+                                    Binding="{Binding Status.Name}" 
+                                    Width="100">
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Status.Name}" Value="Завершен">
+                                    <Setter Property="Background" Value="LightGreen"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Status.Name}" Value="В процессе">
+                                    <Setter Property="Background" Value="LightYellow"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Status.Name}" Value="Отменен">
+                                    <Setter Property="Background" Value="LightCoral"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
+                </DataGridTextColumn>
+
+                <!-- Техник -->
+                <DataGridTextColumn Header="Техник" 
+                                    Binding="{Binding Technician.FullName}" 
+                                    Width="150"/>
+
+                <!-- Стоимость -->
+                <DataGridTextColumn Header="Стоимость" 
+                                    Binding="{Binding Cost, StringFormat={}{0:C2}}" 
+                                    Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Right"/>
+                            <Setter Property="Margin" Value="0,0,5,0"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Дата начала -->
+                <DataGridTextColumn Header="Начало" 
+                                    Binding="{Binding StartDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" 
+                                    Width="120"/>
+
+                <!-- Дата окончания -->
+                <DataGridTextColumn Header="Окончание" 
+                                    Binding="{Binding EndDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" 
+                                    Width="120"/>
+
+                <!-- Продолжительность -->
+                <DataGridTextColumn Header="Продолжительность (ч)" 
+                                    Binding="{Binding DurationHours, StringFormat={}{0:F1}}" 
+                                    Width="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Right"/>
+                            <Setter Property="Margin" Value="0,0,5,0"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+            </DataGrid.Columns>
+
+            <!-- Контекстное меню -->
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Просмотреть детали" 
+                              Click="ViewDetails_Click"/>
+                    <Separator/>
+                    <MenuItem Header="Обновить" 
+                              Click="Refresh_Click"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+
+        </DataGrid>
+
+        <!-- Состояние загрузки (опционально) -->
+        <Border Grid.Row="1" Name="LoadingOverlay" 
+                Background="#80000000" 
+                Visibility="Collapsed">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Загрузка данных..." 
+                           Foreground="White" 
+                           FontSize="16" 
+                           Margin="0,0,0,10"/>
+                <ProgressBar Width="200" Height="20" IsIndeterminate="True"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Page>

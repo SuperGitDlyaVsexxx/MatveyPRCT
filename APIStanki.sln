@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIStanki", "APIStanki\APIStanki.csproj", "{611475EF-0118-43B8-98AC-9D25A977055A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPFStanki", "WPFStanki\WPFStanki.csproj", "{F699D0E5-E7CD-41AE-A55F-1DF23505BC26}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{611475EF-0118-43B8-98AC-9D25A977055A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{611475EF-0118-43B8-98AC-9D25A977055A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{611475EF-0118-43B8-98AC-9D25A977055A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{611475EF-0118-43B8-98AC-9D25A977055A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F699D0E5-E7CD-41AE-A55F-1DF23505BC26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F699D0E5-E7CD-41AE-A55F-1DF23505BC26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F699D0E5-E7CD-41AE-A55F-1DF23505BC26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F699D0E5-E7CD-41AE-A55F-1DF23505BC26}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {45CD174B-41F8-410C-899D-B687F57160B9}
+	EndGlobalSection
+EndGlobal

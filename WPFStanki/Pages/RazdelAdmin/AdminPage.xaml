@@ -1,0 +1,206 @@
+﻿<Page x:Class="WPFStanki.Pages.RazdelAdmin.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPFStanki.Pages.RazdelAdmin"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AdminPage">
+
+    <Page.Resources>
+        <!-- Стиль для кнопок -->
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="MinWidth" Value="100"/>
+        </Style>
+
+        <!-- Стиль для DataGrid -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+        </Style>
+
+    </Page.Resources>
+
+    <Grid>
+        <TabControl Name="MainTabControl">
+
+            <!-- Вкладка операторов -->
+            <TabItem Header="Операторы">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical" Grid.Row="0">
+                        <TextBox
+    Margin="5"
+    Height="30"
+    TextChanged="OperatorSearch_TextChanged"/>
+                        <DataGrid Name="OperatorsGrid" Grid.Row="0"
+          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="Фамилия" Binding="{Binding Surname}"/>
+                                <DataGridTextColumn Header="Имя" Binding="{Binding Name}"/>
+                                <DataGridTextColumn Header="Отчество" Binding="{Binding Patronymic}"/>
+                                <DataGridTextColumn Header="Логин" Binding="{Binding Login}"/>
+                                <DataGridTextColumn Header="Должность" Binding="{Binding Post.Name}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                    
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                                HorizontalAlignment="Right" Margin="5">
+                        <Button Name="AddOperatorBtn" Content="Добавить" Click="AddOperatorBtn_Click"/>
+                        <Button Name="EditOperatorBtn" Content="Редактировать" Click="EditOperatorBtn_Click"/>
+                        <Button Name="DeleteOperatorBtn" Content="Удалить" Click="DeleteOperatorBtn_Click"/>
+                        <Button Name="RefreshOperatorsBtn" Content="Обновить" Click="RefreshOperatorsBtn_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка задач -->
+            <TabItem Header="Задачи">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical" Grid.Row="0">
+                        <TextBox
+    Margin="5"
+    Height="30"
+    TextChanged="TaskSearch_TextChanged"/>
+                        <DataGrid Name="TasksGrid" Grid.Row="0"
+          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="Операция" Binding="{Binding Operation.Name}"/>
+                                <DataGridTextColumn Header="Станок" Binding="{Binding Machine.SerialNumber}"/>
+                                <DataGridTextColumn Header="Оператор" 
+                           Binding="{Binding Operator.Surname}"/>
+                                <DataGridTextColumn Header="План. начало" 
+                           Binding="{Binding PlannedStart, StringFormat= dd.MM.yyyy HH:mm}"/>
+                                <DataGridTextColumn Header="План. окончание" 
+                           Binding="{Binding PlannedEnd, StringFormat= dd.MM.yyyy HH:mm}"/>
+                                <DataGridTextColumn Header="План. количество" Binding="{Binding PlannedQuantity}"/>
+                                <DataGridTextColumn Header="Факт. количество" Binding="{Binding ActualQuantity}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                    
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                                HorizontalAlignment="Right" Margin="5">
+                        <Button  Name="AddTaskBtn" Content="Добавить" Click="AddTaskBtn_Click"/>
+                        <Button Name="EditTaskBtn" Content="Редактировать" Click="EditTaskBtn_Click"/>
+                        <Button Name="DeleteTaskBtn" Content="Удалить" Click="DeleteTaskBtn_Click"/>
+                        <!-- Новая кнопка для экспорта в Excel -->
+                        <Button Name="ExportExcelBtn" Content="📊 Экспорт в Excel" 
+                                Click="ExportExcelBtn_Click" 
+                                ToolTip="Сформировать отчет по занятости станков в Excel"
+                                Background="#FF4CAF50" Foreground="White" 
+                                FontWeight="Bold" Margin="10,5"/>
+                        <Button Name="RefreshTasksBtn" Content="Обновить" Click="RefreshTasksBtn_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка станков -->
+            <TabItem Header="Станки">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical" Grid.Row="0">
+                        <TextBox
+    Margin="5"
+    Height="30"
+    TextChanged="MachineSearch_TextChanged"/>
+                        <DataGrid Name="MachinesGrid" Grid.Row="0"
+          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
+          MouseDoubleClick="MachinesGrid_MouseDoubleClick">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+
+                                <!-- Столбец с фото -->
+                                <DataGridTemplateColumn Header="Фото" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="LightGray" BorderThickness="1" 
+                            CornerRadius="3" Background="White">
+                                                <Image Width="50" Height="50" Margin="5"
+                               Source="{Binding PhotoImage}"
+                               Stretch="Uniform"
+                               ToolTip="Нажмите дважды для увеличения"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Header="Бренд" Binding="{Binding Brand.Name}"/>
+                                <DataGridTextColumn Header="Год выпуска" Binding="{Binding YearOfManufacture}"/>
+                                <DataGridTextColumn Header="Серийный номер" Binding="{Binding SerialNumber}"/>
+                                <DataGridCheckBoxColumn Header="Активен" Binding="{Binding StatusActive}"/>
+                                <DataGridTextColumn Header="Мощность (кВт)" Binding="{Binding PowerKW}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                    
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                                HorizontalAlignment="Right" Margin="5">
+                        <Button Name="AddMachineBtn" Content="Добавить" Click="AddMachineBtn_Click"/>
+                        <Button Name="EditMachineBtn" Content="Редактировать" Click="EditMachineBtn_Click"/>
+                        <Button Name="DeleteMachineBtn" Content="Удалить" Click="DeleteMachineBtn_Click"/>
+                        <Button Name="RefreshMachinesBtn" Content="Обновить" Click="RefreshMachinesBtn_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка деталей -->
+            <TabItem Header="Детали">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical" Grid.Row="0">
+                        <TextBox
+    Margin="5"
+    Height="30"
+    TextChanged="PartSearch_TextChanged"/>
+                        <DataGrid Name="PartsGrid" Grid.Row="0"
+           AutoGeneratingColumn="DataGrid_AutoGeneratingColumn">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}"/>
+                                <DataGridTextColumn Header="Спецификация" Binding="{Binding Specification}"/>
+                                <DataGridTextColumn Header="Материал" Binding="{Binding Material}"/>
+                                <DataGridTextColumn Header="Норма времени (мин)" Binding="{Binding StandardTimeMin}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                    </StackPanel>
+                   
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                                HorizontalAlignment="Right" Margin="5">
+                        <Button Name="AddPartBtn" Content="Добавить" Click="AddPartBtn_Click"/>
+                        <Button Name="EditPartBtn" Content="Редактировать" Click="EditPartBtn_Click"/>
+                        <Button Name="DeletePartBtn" Content="Удалить" Click="DeletePartBtn_Click"/>
+                        <Button Name="RefreshPartsBtn" Content="Обновить" Click="RefreshPartsBtn_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Page>

@@ -1,0 +1,43 @@
+﻿<Window x:Class="WPFStanki.Pages.RazdelOperator.DefectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFStanki.Pages.RazdelOperator"
+        mc:Ignorable="d" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Title="DefectWindow" Height="300" Width="400">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок с ID машины -->
+        <TextBlock x:Name="MachineIdHeader" 
+                   FontSize="16" FontWeight="Bold" 
+                   Grid.Row="0" Margin="0,0,0,20"/>
+
+        <!-- Поля ввода -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,20">
+            <Label Content="Тип дефекта:" Margin="0,0,0,5"/>
+            <ComboBox x:Name="DefectTypeComboBox" 
+                      IsEditable="True"
+                      VerticalContentAlignment="Center"/>
+
+            <Label Content="Количество:" Margin="0,15,0,5"/>
+            <TextBox x:Name="QuantityTextBox" 
+                     VerticalContentAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Right">
+            <Button x:Name="CancelButton" Content="Отмена" Width="80" 
+                    Margin="0,0,10,0" Click="CancelButton_Click"/>
+            <Button x:Name="AddButton" Content="Добавить" Width="80" 
+                    IsDefault="True" Click="AddButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

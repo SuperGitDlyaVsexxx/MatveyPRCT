@@ -1,0 +1,97 @@
+﻿<Window x:Class="WPFStanki.Pages.RazdelOperator.TaskInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFStanki.Pages.RazdelOperator"
+        mc:Ignorable="d"
+        Title="TaskInfoWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Основная информация о задаче -->
+        <GroupBox Header="Задача" Grid.Row="0" Margin="0,0,0,10">
+            <Grid Margin="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="ID:" Grid.Column="0"/>
+                <TextBlock Text="{Binding Task.Id}" Grid.Column="1" FontWeight="Bold"/>
+
+                <TextBlock Text="Операция:" Grid.Column="2"/>
+                <TextBlock Text="{Binding Task.Operation.Name}" Grid.Column="3"/>
+
+                <TextBlock Text="Машина:" Grid.Column="0" Margin="0,25,0,0"/>
+                <TextBlock Text="{Binding Task.Machine.SerialNumber}" Grid.Column="1" Margin="0,25,0,0"/>
+
+                <TextBlock Text="Оператор:" Grid.Column="2" Margin="0,25,0,0"/>
+                <TextBlock Text="{Binding Task.Operator.Login}" Grid.Column="3" Margin="0,25,0,0"/>
+
+                <TextBlock Text="План. начало:" Grid.Column="0" Margin="0,50,0,0"/>
+                <TextBlock Text="{Binding Task.PlannedStart, StringFormat=dd.MM.yyyy HH:mm}" Grid.Column="1" Margin="0,50,0,0"/>
+
+                <TextBlock Text="План. конец:" Grid.Column="2" Margin="0,50,0,0"/>
+                <TextBlock Text="{Binding Task.PlannedEnd, StringFormat=dd.MM.yyyy HH:mm}" Grid.Column="3" Margin="0,50,0,0"/>
+
+                <TextBlock Text="Факт. начало:" Grid.Column="0" Margin="0,75,0,0"/>
+                <TextBlock Text="{Binding Task.ActualStart, StringFormat=dd.MM.yyyy HH:mm}" Grid.Column="1" Margin="0,75,0,0"/>
+
+                <TextBlock Text="Факт. конец:" Grid.Column="2" Margin="0,75,0,0"/>
+                <TextBlock Text="{Binding Task.ActualEnd, StringFormat=dd.MM.yyyy HH:mm}" Grid.Column="3" Margin="0,75,0,0"/>
+
+                <TextBlock Text="План. кол-во:" Grid.Column="0" Margin="0,100,0,0"/>
+                <TextBlock Text="{Binding Task.PlannedQuantity}" Grid.Column="1" Margin="0,100,0,0"/>
+
+                <TextBlock Text="Факт. кол-во:" Grid.Column="2" Margin="0,100,0,0"/>
+                <TextBlock Text="{Binding Task.ActualQuantity}" Grid.Column="3" Margin="0,100,0,0"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Список WorkSession -->
+        <GroupBox Header="Смены (WorkSessions)" Grid.Row="1" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+
+                <ListView x:Name="SessionsList"
+                          ItemsSource="{Binding WorkSessions}"
+                          SelectionChanged="SessionsList_SelectionChanged"
+                          Grid.Column="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="ID" DisplayMemberBinding="{Binding Id}" Width="60"/>
+                            <GridViewColumn Header="Время, мин" DisplayMemberBinding="{Binding WorkingTimeMin}" Width="100"/>
+                            <GridViewColumn Header="% загрузки" DisplayMemberBinding="{Binding LoadPercentage}" Width="100"/>
+                            <GridViewColumn Header="Изделий" DisplayMemberBinding="{Binding PartsProduced}" Width="80"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- Downtimes выбранной сессии -->
+                <GroupBox Header="Простои выбранной сессии" Grid.Column="1" Margin="10,0,0,0">
+                    <ListView x:Name="DowntimesList">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="ID" DisplayMemberBinding="{Binding Id}" Width="60"/>
+                                <GridViewColumn Header="Причина" DisplayMemberBinding="{Binding Reason}" Width="200"/>
+                                <GridViewColumn Header="Длительность, мин" DisplayMemberBinding="{Binding DurationMin}" Width="120"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </GroupBox>
+            </Grid>
+        </GroupBox>
+
+       
+    </Grid>
+</Window>
